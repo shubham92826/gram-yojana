@@ -13,6 +13,8 @@
     "requires_land": true,
     "exclude_tax_payer": true,
     "exclude_govt_employee": true,
+    "exclude_professional": true,
+    "exclude_high_pension": true,
     "documents": [
       "Aadhaar card (eKYC is mandatory)",
       "Land records (Khatauni / Khatian / 7/12 / Patta)",
