@@ -212,8 +212,7 @@ if "last_results" in st.session_state:
 
     st.download_button(
         label="📄 Download Checklist (.txt)",
-        data="
-".join(checklist_lines),
+        data=chr(10).join(checklist_lines),
         file_name="gram_yojana_checklist.txt",
         mime="text/plain",
     )
