@@ -21,7 +21,6 @@ with st.form("profile_form"):
                 "artisan",
                 "student",
                 "shopkeeper",
-                "professional (Doctor/Engineer/CA/Lawyer/Architect)",
                 "other",
             ],
         )
