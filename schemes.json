@@ -4,15 +4,21 @@
     "name_en": "PM-KISAN Samman Nidhi",
     "name_hi": "पीएम-किसान सम्मान निधि",
     "benefit": "₹6,000 per year paid in three ₹2,000 instalments directly to the bank account.",
-    "states": ["ALL"],
+    "states": [
+      "ALL"
+    ],
     "rural_only": false,
     "min_age": 18,
     "max_age": null,
-    "occupations": ["farmer"],
+    "occupations": [
+      "farmer"
+    ],
     "max_income": null,
     "requires_land": true,
     "exclude_tax_payer": true,
     "exclude_govt_employee": true,
+    "exclude_professional": true,
+    "exclude_high_pension": true,
     "documents": [
       "Aadhaar card (eKYC is mandatory)",
       "Land records (Khatauni / Khatian / 7/12 / Patta)",
@@ -28,11 +34,15 @@
     "name_en": "Kisan Credit Card (KCC)",
     "name_hi": "किसान क्रेडिट कार्ड (केसीसी)",
     "benefit": "Timely crop and allied-activity credit (including animal husbandry/fisheries) at concessional interest with interest subvention/prompt repayment benefits.",
-    "states": ["ALL"],
+    "states": [
+      "ALL"
+    ],
     "rural_only": false,
     "min_age": 18,
     "max_age": 75,
-    "occupations": ["farmer"],
+    "occupations": [
+      "farmer"
+    ],
     "max_income": null,
     "requires_land": false,
     "exclude_tax_payer": false,
@@ -52,11 +62,15 @@
     "name_en": "Pradhan Mantri Fasal Bima Yojana (PMFBY)",
     "name_hi": "प्रधानमंत्री फसल बीमा योजना",
     "benefit": "Crop insurance protection against yield loss from insured risks for notified crops in notified areas.",
-    "states": ["ALL"],
+    "states": [
+      "ALL"
+    ],
     "rural_only": false,
     "min_age": 18,
     "max_age": null,
-    "occupations": ["farmer"],
+    "occupations": [
+      "farmer"
+    ],
     "max_income": null,
     "requires_land": false,
     "exclude_tax_payer": false,
@@ -75,11 +89,15 @@
     "name_en": "Ayushman Bharat (PM-JAY)",
     "name_hi": "आयुष्मान भारत (पीएम-जेएवाई)",
     "benefit": "Up to ₹5 lakh/year cashless hospitalisation cover per family (citizens aged 70+ get dedicated ₹5 lakh cover regardless of income).",
-    "states": ["ALL"],
+    "states": [
+      "ALL"
+    ],
     "rural_only": false,
     "min_age": 0,
     "max_age": null,
-    "occupations": ["ALL"],
+    "occupations": [
+      "ALL"
+    ],
     "max_income": null,
     "senior_universal_age": 70,
     "requires_bpl_or_secc": true,
@@ -99,11 +117,15 @@
     "name_en": "MGNREGA Job Card",
     "name_hi": "मनरेगा जॉब कार्ड",
     "benefit": "Guaranteed 100 days of unskilled manual wage employment per rural household in a financial year.",
-    "states": ["ALL"],
+    "states": [
+      "ALL"
+    ],
     "rural_only": true,
     "min_age": 18,
     "max_age": null,
-    "occupations": ["ALL"],
+    "occupations": [
+      "ALL"
+    ],
     "max_income": null,
     "documents": [
       "Aadhaar card",
@@ -119,11 +141,15 @@
     "name_en": "PM Awas Yojana – Gramin (PMAY-G)",
     "name_hi": "पीएम आवास योजना – ग्रामीण",
     "benefit": "Financial assistance for constructing a pucca house in rural areas (₹1.2 lakh in plain areas; ₹1.3 lakh in hilly areas).",
-    "states": ["ALL"],
+    "states": [
+      "ALL"
+    ],
     "rural_only": true,
     "min_age": 18,
     "max_age": null,
-    "occupations": ["ALL"],
+    "occupations": [
+      "ALL"
+    ],
     "max_income": null,
     "requires_no_pucca_house": true,
     "requires_bpl_or_secc": true,
@@ -142,11 +168,15 @@
     "name_en": "PM Vishwakarma Scheme",
     "name_hi": "पीएम विश्वकर्मा योजना",
     "benefit": "Skill training with ₹500/day stipend, up to ₹15,000 toolkit e-voucher, and collateral-free enterprise loans up to ₹3 lakh (in two tranches at 5% concessional interest) for eligible traditional artisans.",
-    "states": ["ALL"],
+    "states": [
+      "ALL"
+    ],
     "rural_only": false,
     "min_age": 18,
     "max_age": null,
-    "occupations": ["artisan"],
+    "occupations": [
+      "artisan"
+    ],
     "max_income": null,
     "exclude_tax_payer": false,
     "exclude_govt_employee": true,
@@ -164,11 +194,18 @@
     "name_en": "e-Shram Portal Registration",
     "name_hi": "ई-श्रम पोर्टल पंजीकरण",
     "benefit": "12-digit UAN ID for unorganised workers to connect with social security/welfare schemes, including PMSBY accidental insurance cover (₹2 lakh accidental death/permanent total disability; ₹1 lakh partial disability).",
-    "states": ["ALL"],
+    "states": [
+      "ALL"
+    ],
     "rural_only": false,
     "min_age": 16,
     "max_age": 59,
-    "occupations": ["labourer", "artisan", "shopkeeper", "other"],
+    "occupations": [
+      "labourer",
+      "artisan",
+      "shopkeeper",
+      "other"
+    ],
     "max_income": null,
     "requires_unorganised": true,
     "exclude_tax_payer": true,
@@ -187,11 +224,15 @@
     "name_en": "Indira Gandhi National Old Age Pension (IGNOAPS)",
     "name_hi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन योजना",
     "benefit": "Monthly central pension of ₹200 (ages 60–79) or ₹500 (age 80+), plus applicable state top-up where provided.",
-    "states": ["ALL"],
+    "states": [
+      "ALL"
+    ],
     "rural_only": false,
     "min_age": 60,
     "max_age": null,
-    "occupations": ["ALL"],
+    "occupations": [
+      "ALL"
+    ],
     "max_income": null,
     "requires_bpl_or_secc": true,
     "exclude_govt_employee": false,
@@ -210,11 +251,17 @@
     "name_en": "PM Shram Yogi Maan-Dhan (PM-SYM)",
     "name_hi": "पीएम श्रम योगी मानधन योजना",
     "benefit": "Assured ₹3,000/month pension after age 60 (50% family pension to spouse) with matching government contribution on eligible monthly deposits.",
-    "states": ["ALL"],
+    "states": [
+      "ALL"
+    ],
     "rural_only": false,
     "min_age": 18,
     "max_age": 40,
-    "occupations": ["labourer", "artisan", "other"],
+    "occupations": [
+      "labourer",
+      "artisan",
+      "other"
+    ],
     "max_monthly_income": 15000,
     "requires_unorganised": true,
     "exclude_tax_payer": true,
