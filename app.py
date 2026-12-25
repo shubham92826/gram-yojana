@@ -15,7 +15,15 @@ with st.form("profile_form"):
         age = st.number_input("Age / उम्र", min_value=0, max_value=110, value=35)
         occupation = st.selectbox(
             "Occupation / पेशा",
-            ["farmer", "labourer", "artisan", "student", "shopkeeper", "other"]
+            [
+                "farmer",
+                "labourer",
+                "artisan",
+                "student",
+                "shopkeeper",
+                "professional (Doctor/Engineer/CA/Lawyer/Architect)",
+                "other",
+            ],
         )
     with col2:
         is_rural = st.radio("Area / क्षेत्र", ["Rural (ग्रामीण)", "Urban (शहरी)"]) == "Rural (ग्रामीण)"
@@ -38,17 +46,16 @@ with st.form("profile_form"):
     is_govt_employee = e2.checkbox("Govt. employee (non-Group D)")
     has_high_savings = e3.checkbox("High bank balance / FD (>₹5L)")
 
-    e4, e5 = st.columns(2)
-    is_professional = e4.checkbox("Doctor / Engineer / Lawyer / CA / Architect")
-    has_high_pension = e5.checkbox("Retired pension ≥ ₹10,000/month")
+    has_high_pension = st.checkbox("Retired pension ≥ ₹10,000/month")
 
     submitted = st.form_submit_button("Check Eligibility / पात्रता देखें", type="primary")
 
 if submitted:
+    is_professional = occupation.startswith("professional")
     profile = {
         "state": state,
         "age": age,
-        "occupation": occupation,
+        "occupation": "professional" if is_professional else occupation,
         "is_rural": is_rural,
         "annual_income": annual_income,
         "owns_land": owns_land,
