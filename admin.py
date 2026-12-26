@@ -1,3 +1,4 @@
+import hmac
 import json
 import streamlit as st
 
@@ -16,13 +17,26 @@ st.set_page_config(page_title="Admin – Gram Yojana", page_icon="🛠️", layo
 
 
 def check_admin_access() -> bool:
-    expected_key = st.secrets.get("ADMIN_KEY") if hasattr(st, "secrets") else None
+    """
+    Fail-closed admin gate:
+    - Refuses access if ADMIN_KEY is missing or empty in st.secrets.
+    - Uses constant-time comparison (hmac.compare_digest) to prevent timing attacks.
+    """
+    expected_key = None
+    try:
+        expected_key = st.secrets.get("ADMIN_KEY")
+    except Exception:
+        expected_key = None
+
     if not expected_key:
-        st.caption("🔓 Local/dev mode: `ADMIN_KEY` is not configured in `st.secrets`.")
-        return True
+        st.error(
+            "🔒 Admin access is disabled because `ADMIN_KEY` is not configured in `st.secrets`. "
+            "Set `ADMIN_KEY` in your Streamlit Cloud App Settings → Secrets (or `.streamlit/secrets.toml` locally)."
+        )
+        return False
 
     url_key = st.query_params.get("key")
-    if url_key == expected_key:
+    if isinstance(url_key, str) and hmac.compare_digest(url_key, expected_key):
         st.session_state["admin_unlocked"] = True
 
     if st.session_state.get("admin_unlocked"):
@@ -30,11 +44,12 @@ def check_admin_access() -> bool:
 
     st.warning("🔒 Admin access is protected.")
     entered = st.text_input("Enter Admin Key (or open via your bookmarked `?key=...` URL)", type="password")
-    if entered and entered == expected_key:
-        st.session_state["admin_unlocked"] = True
-        st.rerun()
-    elif entered:
-        st.error("Invalid key.")
+    if entered:
+        if hmac.compare_digest(entered, expected_key):
+            st.session_state["admin_unlocked"] = True
+            st.rerun()
+        else:
+            st.error("Invalid key.")
     return False
 
 
